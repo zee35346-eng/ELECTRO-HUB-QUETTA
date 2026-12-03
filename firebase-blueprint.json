@@ -1,0 +1,531 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Electronics product catalog item sold by ElectroHub Quetta in PKR.",
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique product SKU identifier."
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "English product name."
+        },
+        "nameUr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Urdu product name."
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Manufacturer brand name."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["juicers_blenders", "kitchen_cooking", "hot_beverages", "food_prep", "home_care"],
+          "description": "Primary kitchen or home appliance category."
+        },
+        "pricePkr": {
+          "type": "number",
+          "description": "Selling price in Pakistani Rupees (PKR)."
+        },
+        "compareAtPkr": {
+          "type": "number",
+          "description": "Original price before discount in PKR (0 if none)."
+        },
+        "stock": {
+          "type": "number",
+          "description": "Available units in Quetta warehouse."
+        },
+        "lowStockThreshold": {
+          "type": "number",
+          "description": "Alert threshold for low inventory."
+        },
+        "warranty": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Warranty terms."
+        },
+        "descriptionEn": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1200,
+          "description": "English product description."
+        },
+        "descriptionUr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1200,
+          "description": "Urdu product description."
+        },
+        "specs": {
+          "type": "array",
+          "description": "Bounded list of key technical specifications (max 10)."
+        },
+        "variants": {
+          "type": "array",
+          "description": "Bounded list of available configurations/colors (max 8)."
+        },
+        "imageKey": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200,
+          "description": "Local studio asset path or SVG visual key."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether featured on the storefront."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether visible for customer purchase."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "sku",
+        "nameEn",
+        "nameUr",
+        "brand",
+        "category",
+        "pricePkr",
+        "compareAtPkr",
+        "stock",
+        "lowStockThreshold",
+        "warranty",
+        "descriptionEn",
+        "descriptionUr",
+        "specs",
+        "variants",
+        "imageKey",
+        "featured",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order placed in PKR with Quetta delivery and payment tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Human-readable order code."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID of customer."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Customer full name."
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Customer verified email."
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25,
+          "description": "Customer Pakistani mobile number."
+        },
+        "deliveryZone": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Quetta or Balochistan delivery zone."
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300,
+          "description": "Street address for courier dispatch."
+        },
+        "deliveryCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "City name."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional delivery instructions."
+        },
+        "itemSummary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 220,
+          "description": "Compact summary of purchased items."
+        },
+        "totalItems": {
+          "type": "number",
+          "description": "Total unit count across line items."
+        },
+        "subtotalPkr": {
+          "type": "number",
+          "description": "Item subtotal in PKR."
+        },
+        "deliveryFeePkr": {
+          "type": "number",
+          "description": "Courier fee in PKR."
+        },
+        "discountPkr": {
+          "type": "number",
+          "description": "Promo or order discount in PKR."
+        },
+        "totalPkr": {
+          "type": "number",
+          "description": "Final payable amount in PKR."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cod", "jazzcash", "easypaisa", "bank_transfer"],
+          "description": "Payment channel selected by customer."
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "pending_verification", "paid", "refunded"],
+          "description": "Payment verification/collection status."
+        },
+        "paymentReference": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Transaction ID for digital/bank transfers."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "packed", "out_for_delivery", "delivered", "cancelled"],
+          "description": "Order fulfillment status."
+        },
+        "assignedRider": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Assigned Quetta courier rider name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "deliveryZone",
+        "deliveryAddress",
+        "deliveryCity",
+        "notes",
+        "itemSummary",
+        "totalItems",
+        "subtotalPkr",
+        "deliveryFeePkr",
+        "discountPkr",
+        "totalPkr",
+        "paymentMethod",
+        "paymentStatus",
+        "paymentReference",
+        "status",
+        "assignedRider",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Atomic line item belonging to an Order.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent order document ID."
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Referenced product document ID."
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Product SKU."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Snapshot of product title."
+        },
+        "variant": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Selected variant."
+        },
+        "unitPricePkr": {
+          "type": "number",
+          "description": "Unit price in PKR at time of order."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Ordered unit quantity."
+        },
+        "lineTotalPkr": {
+          "type": "number",
+          "description": "Line item total in PKR."
+        }
+      },
+      "required": [
+        "orderId",
+        "productId",
+        "sku",
+        "title",
+        "variant",
+        "unitPricePkr",
+        "quantity",
+        "lineTotalPkr"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storewide delivery fees, Quetta zones, and payment account details.",
+      "type": "object",
+      "properties": {
+        "freeDeliveryThresholdPkr": {
+          "type": "number",
+          "description": "Order subtotal above which Quetta delivery is free."
+        },
+        "quettaDeliveryFeePkr": {
+          "type": "number",
+          "description": "Standard courier fee within Quetta."
+        },
+        "balochistanDeliveryFeePkr": {
+          "type": "number",
+          "description": "Inter-city Balochistan delivery fee."
+        },
+        "jazzCashAccount": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 80,
+          "description": "JazzCash merchant account details."
+        },
+        "easyPaisaAccount": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 80,
+          "description": "EasyPaisa merchant account details."
+        },
+        "bankAccount": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 140,
+          "description": "Bank transfer IBAN and title."
+        },
+        "deliveryZones": {
+          "type": "array",
+          "description": "Bounded list of active Quetta delivery zones (max 25)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "freeDeliveryThresholdPkr",
+        "quettaDeliveryFeePkr",
+        "balochistanDeliveryFeePkr",
+        "jazzCashAccount",
+        "easyPaisaAccount",
+        "bankAccount",
+        "deliveryZones",
+        "updatedAt"
+      ]
+    },
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Non-PII user display metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Customer display name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Registration timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated customer PII (email, phone, default Quetta address).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Verified customer email."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 25,
+          "description": "Customer mobile number."
+        },
+        "defaultZone": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Default Quetta delivery area."
+        },
+        "defaultAddress": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Default street address."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp."
+        }
+      },
+      "required": ["uid", "email", "phone", "defaultZone", "defaultAddress", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted admin authorization record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Admin email address."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Admin display name."
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "description": "UID or email of granting admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Grant timestamp."
+        }
+      },
+      "required": ["uid", "email", "name", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable product catalog; admin-managed inventory with atomic customer checkout stock decrement."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing delivery PII, strictly restricted to order owner or admin."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Order line items validated via parent Order Master Gate and product existence."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storewide delivery fees, Quetta zones, and payment accounts."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Non-PII user display metadata."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Isolated customer PII strictly scoped to owner or admin."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted admin role registry."
+    }
+  }
+}

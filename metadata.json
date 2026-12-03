@@ -1,0 +1,6 @@
+{
+  "name": "ElectroHub Quetta",
+  "description": "Juicers, Blenders, Air Fryers, Electric Kettles & Kitchen Appliances in Quetta — Same-Day Delivery, Flat PKR 350 Courier, and Open-Parcel Cash on Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
